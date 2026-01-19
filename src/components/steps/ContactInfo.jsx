@@ -4,7 +4,7 @@ import { animationVariant } from "@/constants/animationVariants";
 import { motion } from "framer-motion";
 import { Button } from "../Button";
 import { validateStepOne } from "@/utils/validators";
-import { ErrorMessage } from "../ui/ErrorMessage";
+import { saveFormValues } from "@/utils/localstorage";
 
 export const ContactInfo = ({
   step,
@@ -25,8 +25,8 @@ export const ContactInfo = ({
     if (isValid) {
       handleClick();
     }
+    saveFormValues(formValues, step);
   };
-  console.log(formValues);
 
   return (
     <motion.div

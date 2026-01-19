@@ -1,16 +1,16 @@
-import { use, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import {
   ContactInfo,
   PrivateInfo,
   ProfileImage,
   Success,
 } from "@/components/steps";
-import { Header } from "@/components/ui/Header";
-import { Input } from "@/components/ui/Input";
+// import { Header } from "@/components/ui/Header";
+// import { Input } from "@/components/ui/Input";
 
 import { AnimatePresence } from "framer-motion";
-import { Button } from "@/components/Button";
 import { initialValues } from "@/constants/initial";
+import { retrieveFormValues } from "@/utils/localstorage";
 
 export const Home = () => {
   const inputRef = useRef();
@@ -66,6 +66,9 @@ export const Home = () => {
     setFormValues((previous) => ({ ...previous, [name]: value }));
   };
   const Container = [ContactInfo, PrivateInfo, ProfileImage, Success][step];
+  useEffect(() => {
+    const valueFromLocalStorage = retrieveFormValues();
+  }, []);
 
   return (
     <div>

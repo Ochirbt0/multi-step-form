@@ -5,6 +5,8 @@ import { Input } from "../ui/Input";
 import { motion } from "framer-motion";
 import { Button } from "../Button";
 import { validateStepTwo } from "@/utils/validators";
+import { saveFormValues } from "@/utils/localstorage";
+import { retrieveFormValues } from "@/utils/localstorage";
 
 export const PrivateInfo = ({
   step,
@@ -25,6 +27,7 @@ export const PrivateInfo = ({
     if (isValid) {
       handleClick();
     }
+    saveFormValues(formValues, step);
   };
 
   return (

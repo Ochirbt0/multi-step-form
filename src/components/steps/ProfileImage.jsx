@@ -7,6 +7,8 @@ import { animationVariant } from "@/constants/animationVariants";
 import { Button } from "../Button";
 import { validateStepThree } from "@/utils/validators";
 import { ErrorMessage } from "../ui/ErrorMessage";
+import { saveFormValues } from "@/utils/localstorage";
+import { retrieveFormValues } from "@/utils/localstorage";
 
 export const ProfileImage = ({
   step,
@@ -27,6 +29,7 @@ export const ProfileImage = ({
   setIsDragging,
   setFormErrors,
   value,
+  errors,
 }) => {
   const handleSubmitThird = () => {
     const { errors, isValid } = validateStepThree(formValues);
@@ -36,6 +39,7 @@ export const ProfileImage = ({
     if (isValid) {
       handleClick();
     }
+    saveFormValues(formValues, step);
   };
   return (
     <motion.div
@@ -48,11 +52,11 @@ export const ProfileImage = ({
     >
       <div className="flex flex-col justify-between p-8 bg-white rounded-lg">
         <Header />
-        <div className="pt-7 flex flex-col">
+        <div className="pt-7 flex flex-col ">
           <Input
             type="date"
             name="birthDay"
-            LabelValue={"Date of birth"}
+            LabelValue={"Date of Birth"}
             onChange={handleChange}
             errors={formErrors}
             value={formValues.birthDay}
@@ -79,6 +83,8 @@ export const ProfileImage = ({
           </button>
           <div
             onDrop={handleDrop}
+            errors={formErrors}
+            onChange={handleChange}
             onDragOver={handleDragOver}
             onClick={handleBrowserClick}
             onDragLeave={handleDragLeave}
