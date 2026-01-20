@@ -37,9 +37,9 @@ export const PrivateInfo = ({
       exit="exit"
       variants={animationVariant}
       transition={{ duration: 1 }}
-      className="flex bg-gray-100 justify-center items-center min-h-screen"
+      className="flex bg-gray-100 items-center min-h-screen"
     >
-      <div className="flex flex-col justify-between p-8 bg-white rounded-lg">
+      <div className="flex flex-col ml-150 justify-between p-8 bg-white rounded-lg">
         <Header />
         <div className="pt-7 space-y-3">
           <Input

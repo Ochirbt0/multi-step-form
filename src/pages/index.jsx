@@ -74,7 +74,7 @@ export const Home = () => {
 
   return (
     <div>
-      <div>
+      <div className="mr-20">
         <AnimatePresence mode="wait">
           <Container
             handleChange={handleChange}
