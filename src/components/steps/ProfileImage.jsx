@@ -24,12 +24,12 @@ export const ProfileImage = ({
   handleDrop,
   handleDragOver,
   handleDragLeave,
+  handleChangeProfile,
   clearImage,
   setImageUrl,
   setIsDragging,
   setFormErrors,
   value,
-  errors,
 }) => {
   const handleSubmitThird = () => {
     const { errors, isValid } = validateStepThree(formValues);
@@ -41,6 +41,7 @@ export const ProfileImage = ({
     }
     saveFormValues(formValues, step);
   };
+  
   return (
     <motion.div
       initial="enter"
@@ -61,13 +62,13 @@ export const ProfileImage = ({
             errors={formErrors}
             value={formValues.birthDay}
           />
-          <input
+          <Input
             type="file"
             name="profile"
             LabelValue={"Profile image"}
             hidden
             errors={formErrors}
-            onChange={handleChange}
+            onChange={handleChangeProfile}
             ref={inputRef}
           />
 

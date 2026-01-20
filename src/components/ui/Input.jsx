@@ -11,6 +11,7 @@ export const Input = ({
   errors,
   formValues,
   value,
+  ref,
 }) => {
   return (
     <div className="flex flex-col">
@@ -18,6 +19,7 @@ export const Input = ({
 
       <input
         name={name}
+        ref={ref}
         value={value}
         type={type}
         hidden={hidden}

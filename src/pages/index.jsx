@@ -19,22 +19,23 @@ export const Home = () => {
   const [step, setStep] = useState(0);
   const [formValues, setFormValues] = useState(initialValues);
   const [formErrors, setFormErrors] = useState(initialValues);
-
+  console.log(inputRef);
   const handleBrowserClick = () => {
     if (inputRef.current) {
       inputRef.current.click();
     }
   };
+  const handleChangeProfile = (event) => {
+    const uploadedImage = (event) => handleUploadImage(event.target.files[0]);
+    handleUploadImage(uploadedImage);
+    setIsDragging(false);
+  };
 
   const handleUploadImage = (file) => {
+    if (!file) return;
     const imageUrl = URL.createObjectURL(file);
     setImageUrl(imageUrl);
     setFormValues((previous) => ({ ...previous, profile: imageUrl }));
-  };
-  const handleChangeProfile = (event) => {
-    const uploadedImage = Array.from(event.target.files).at(0);
-    handleUploadImage(uploadedImage);
-    setIsDragging(false);
   };
 
   const clearImage = () => {
@@ -42,6 +43,7 @@ export const Home = () => {
     setImageUrl("");
     setFormValues((previous) => ({ ...previous, profile: "" }));
   };
+
   const handleDrop = (event) => {
     event.preventDefault();
     const uploadedImage = Array.from(event.dataTransfer.files).at(0);
